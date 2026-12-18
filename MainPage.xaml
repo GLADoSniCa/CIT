@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.MainPage"
+             Title="{OnPlatform WinUI=Центр информационных технологий}"
+             BackgroundColor="#0D47A1"
+             NavigationPage.HasNavigationBar="False">
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center" HorizontalOptions="Center">
+        <Image Source="smpc.png" HeightRequest="90" WidthRequest="300" HorizontalOptions="Center"/>
+
+        <Frame BackgroundColor="#0D47A1" Padding="0" CornerRadius="0" BorderColor="Transparent" HorizontalOptions="Fill">
+            <Label Text="Центр информационных технологий" FontSize="28" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontFamily="ComicSansMS"/>
+        </Frame>
+
+        <Button Text="Подать заявку" Clicked="OnRequestClicked" FontAttributes="Bold" HeightRequest="48" FontSize="16" BackgroundColor="#2196F3" TextColor="White" CornerRadius="5" FontFamily="ComicSansMS"/>
+        <Button Text="Вход для техников" Clicked="OnTechLoginClicked" FontAttributes="Bold" HeightRequest="48" FontSize="16" BackgroundColor="#2196F3" TextColor="White" CornerRadius="5" FontFamily="ComicSansMS"/>
+        <Button Text="Инвентаризация" Clicked="OnInventoryClicked" FontAttributes="Bold" HeightRequest="48" FontSize="16" BackgroundColor="#2196F3" TextColor="White" CornerRadius="5" FontFamily="ComicSansMS"/>
+    </VerticalStackLayout>
+</ContentPage>

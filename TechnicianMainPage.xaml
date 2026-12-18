@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.TechnicianMainPage"
+             Title="Активные заявки"
+             Shell.BackgroundColor="#0D47A1"
+             Shell.TitleColor="White">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Шапка (только Windows) -->
+        <Grid Grid.Row="0" BackgroundColor="#0D47A1" Padding="15"
+              IsVisible="{OnPlatform WinUI=True, Default=False}">
+            <Label Text="Центр информационных технологий" TextColor="White" FontSize="34"
+                   FontAttributes="Bold" FontFamily="ComicSansMS"/>
+        </Grid>
+
+        <!-- Фильтры и поиск -->
+        <Grid Grid.Row="1" Padding="15,10" ColumnDefinitions="Auto,Auto,*,Auto">
+            <Button x:Name="MyFilterBtn" Text="Мои" Clicked="OnMyFilter" HeightRequest="40"
+                    FontSize="14" BackgroundColor="#2196F3" TextColor="White" CornerRadius="0"
+                    Margin="0,0,5,0" />
+            <Button Grid.Column="1" x:Name="NewFilterBtn" Text="Новые" Clicked="OnNewFilter"
+                    HeightRequest="40" FontSize="14" BackgroundColor="#2196F3" TextColor="White"
+                    CornerRadius="0" Margin="0,0,5,0" />
+            <Entry Grid.Column="2" x:Name="SearchEntry" Placeholder="Поиск..."
+                   TextChanged="OnSearchTextChanged" Margin="5,0" ClearButtonVisibility="WhileEditing" />
+        </Grid>
+
+        <!-- Список заявок -->
+        <RefreshView Grid.Row="2" x:Name="RefreshView" RefreshColor="#2196F3" Refreshing="OnRefreshing">
+            <CollectionView x:Name="RequestsCollection" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" Padding="12" CornerRadius="0" BorderColor="#64B5F6">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRequestTapped" />
+                            </Frame.GestureRecognizers>
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Fsl}"
+                                       FontAttributes="Bold" FontSize="17" />
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding RequestDate, StringFormat='{0:dd.MM.yy HH:mm}'}"
+                                       FontSize="12" TextColor="#9E9E9E"/>
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Корпус: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding Build}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Кабинет: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding Classroom}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding RequestStatus}"
+                                       TextColor="#2196F3" FontAttributes="Italic" FontSize="14"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

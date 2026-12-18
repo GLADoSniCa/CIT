@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.RequestPage"
+             Title="{OnPlatform WinUI=Центр информационных технологий, Default=ЦИТ}"
+             Shell.BackgroundColor="#0D47A1"
+             NavigationPage.HasNavigationBar="{OnPlatform WinUI=False, Default=True}">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Frame BackgroundColor="#0D47A1" Padding="15" IsVisible="{OnPlatform WinUI=True, Default=False}">
+                <Label Text="Отправка заявки" FontSize="34" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontFamily="ComicSansMS"/>
+            </Frame>
+
+            <VerticalStackLayout Padding="20" Spacing="16">
+                <Label Text="Заявитель" FontSize="16" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+                <Entry x:Name="FioEntry" Placeholder="Семёнов Семён Семёнович" />
+
+                <Label Text="Корпус" FontSize="16" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+                <Picker x:Name="BuildPicker" />
+
+                <Label Text="Кабинет" FontSize="16" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+                <Entry x:Name="ClassroomEntry" Placeholder="Номер кабинета" Keyboard="Text"/>
+
+                <Label Text="Текст заявки" FontSize="16" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+                <Editor x:Name="RequestEditor" Placeholder="Опишите проблему..." HeightRequest="120" />
+
+                <Label Text="Номер телефона" FontSize="16" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+                <Entry x:Name="PhoneEntry" Placeholder="+7-___-___-__-__" Keyboard="Telephone" MaxLength="16" />
+                <!-- <Entry x:Name="PhoneEntry" Text="+7-" MaxLength="16" Keyboard="Telephone" TextChanged="OnPhoneTextChanged" /> -->
+                <Button Text="Отправить заявку" Clicked="OnSendClicked" BackgroundColor="#0D47A1" MinimumHeightRequest="{OnPlatform WinUI=50}"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

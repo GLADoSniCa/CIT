@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.ProfilePage"
+             Title="Техник"
+             Shell.BackgroundColor="#0D47A1"
+             Shell.TitleColor="White">
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" BackgroundColor="#0D47A1" Padding="15" IsVisible="{OnPlatform WinUI=True, Default=False}">
+            <Label Text="Профиль" TextColor="White" FontSize="34" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+        </Grid>
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="15">
+            <!--<Label Text="Текущий техник:" FontSize="20" FontAttributes="Bold" FontFamily="ComicSansMS"/>-->
+            <Label x:Name="CurrentTechLabel" FontSize="20" TextColor="#2196F3" FontFamily="ComicSansMS"/>
+            <Picker x:Name="TechnicPicker" Title="Сменить техника" FontSize="16" FontFamily="ComicSansMS"/>
+            <Button Text="Применить" Clicked="OnChangeTechnicClicked" HeightRequest="48" FontSize="16" BackgroundColor="#2196F3" TextColor="White" CornerRadius="0" FontFamily="ComicSansMS"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.RequestDetailPage"
+             Title="Детали заявки">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Frame BackgroundColor="#0D47A1" Padding="15" CornerRadius="0" BorderColor="Transparent">
+                <Label Text="Заявка" FontSize="34" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontFamily="ComicSansMS"/>
+            </Frame>
+
+            <Label Text="Заявитель:" FontAttributes="Bold" />
+            <Label Text="{Binding Fsl}" />
+
+            <Label Text="Корпус:" FontAttributes="Bold" />
+            <Label Text="{Binding Build}" />
+
+            <Label Text="Кабинет:" FontAttributes="Bold" />
+            <Label Text="{Binding Classroom}" />
+
+            <Label Text="Телефон:" FontAttributes="Bold" />
+            <Label Text="{Binding PhoneNumber}" />
+
+            <Label Text="Текст заявки:" FontAttributes="Bold" />
+            <Label Text="{Binding RequestText}" />
+
+            <Label Text="Дата:" FontAttributes="Bold" />
+            <Label Text="{Binding RequestDate, StringFormat='{0:dd.MM.yyyy HH:mm}'}" />
+
+            <Label Text="Статус:" FontAttributes="Bold" />
+            <Label x:Name="StatusLabel" Text="{Binding RequestStatus}" TextColor="#2196F3"/>
+
+            <Button x:Name="AcceptButton" Text="Принять заявку" Clicked="OnAcceptClicked" Margin="0,20,0,0" HeightRequest="48" FontSize="16" BackgroundColor="#2196F3" TextColor="White" CornerRadius="0"/>
+            <Button x:Name="CompleteButton" Text="Выполнено" Clicked="OnCompleteClicked" BackgroundColor="DarkGreen" TextColor="White" HeightRequest="48" FontSize="16" CornerRadius="0"/>
+            <Button x:Name="ReworkButton" Text="Вернуть на доработку" Clicked="OnReworkClicked" HeightRequest="48" FontSize="16" FontAttributes="Bold" BackgroundColor="#FFA500" TextColor="White" CornerRadius="0" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

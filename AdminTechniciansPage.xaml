@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CoIT"
+             x:Class="CoIT.AdminTechniciansPage"
+             Title="Администрирование техников"
+             Shell.BackgroundColor="#0D47A1"
+             Shell.TitleColor="White">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Шапка -->
+        <Grid Grid.Row="0" BackgroundColor="#0D47A1" Padding="15" IsVisible="{OnPlatform WinUI=True, Default=False}">
+            <Label Text="Центр информационных технологий" TextColor="White" FontSize="34" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+        </Grid>
+        <Label Grid.Row="1" Text="Список техников" FontSize="22" Margin="10,5" FontFamily="ComicSansMS" FontAttributes="Bold"/>
+        <CollectionView Grid.Row="2" x:Name="TechnicsCollection" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItem Text="Удалить" BackgroundColor="Red" Command="{Binding Source={RelativeSource AncestorType={x:Type local:AdminTechniciansPage}}, Path=DeleteCommand}" CommandParameter="{Binding}"/>
+                        </SwipeView.RightItems>
+                        <Frame Padding="10" Margin="10,5" CornerRadius="0" >
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <Label Text="{Binding TechnicName}" VerticalOptions="Center" FontSize="16" />
+                                <Label Grid.Column="1" Text="{Binding Login}" Margin="10,0" VerticalOptions="Center"/>
+                                <Button Grid.Column="2" Text="Изменить" FontSize="14" BackgroundColor="#0D47A1" TextColor="White" CornerRadius="0" HeightRequest="40" Command="{Binding Source={RelativeSource AncestorType={x:Type local:AdminTechniciansPage}}, Path=EditCommand}" CommandParameter="{Binding}"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="3" Text="Добавить техника" Clicked="OnAddTechnicClicked" Margin="20" HeightRequest="48" FontSize="16" BackgroundColor="#0D47A1" TextColor="White" CornerRadius="0"/>
+    </Grid>
+</ContentPage>

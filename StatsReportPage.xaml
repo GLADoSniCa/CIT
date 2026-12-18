@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.StatsReportPage"
+             Title="Отчёт за период"
+             Shell.BackgroundColor="#0D47A1"
+             Shell.TitleColor="White">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <Label Text="Период" FontSize="22" FontAttributes="Bold" FontFamily="ComicSansMS"/>
+            <HorizontalStackLayout Spacing="5">
+                <Button x:Name="BtnFirstHalf" Text="Первое полугодие" Clicked="OnFirstHalf"
+                        HeightRequest="40" FontSize="14" CornerRadius="0" Margin="0"
+                        BackgroundColor="#2196F3" TextColor="White" FontFamily="ComicSansMS"/>
+                <Button x:Name="BtnSecondHalf" Text="Второе полугодие" Clicked="OnSecondHalf"
+                        HeightRequest="40" FontSize="14" CornerRadius="0" Margin="0"
+                        BackgroundColor="#2196F3" TextColor="White" FontFamily="ComicSansMS"/>
+                <Button x:Name="BtnFullYear" Text="Учебный год" Clicked="OnFullYear"
+                        HeightRequest="40" FontSize="14" CornerRadius="0" Margin="0"
+                        BackgroundColor="#2196F3" TextColor="White" FontFamily="ComicSansMS"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Start">
+                    <Label Text="С даты:" FontSize="14" FontFamily="ComicSansMS"/>
+                    <DatePicker x:Name="StartDatePicker" Format="dd.MM.yyyy"
+                                DateSelected="OnDateChanged" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Start">
+                    <Label Text="По дату:" FontSize="14" FontFamily="ComicSansMS"/>
+                    <DatePicker x:Name="EndDatePicker" Format="dd.MM.yyyy"
+                                DateSelected="OnDateChanged" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <Label Text="Корпус" FontSize="14" FontFamily="ComicSansMS" FontAttributes="Bold"/>
+            <Picker x:Name="BuildPicker" />
+
+            <Label Text="Кабинеты (через запятую: 1/205, 3/214; пустое поле — все кабинеты)" FontSize="14" FontFamily="ComicSansMS" FontAttributes="Bold"/>
+            <Entry x:Name="RoomsEntry" FontFamily="ComicSansMS"/>
+
+            <HorizontalStackLayout Spacing="5">
+                <CheckBox x:Name="IncludeRequestsCheckBox" />
+                <Label Text="Вывести список заявок за период" VerticalOptions="Center" FontSize="14" FontFamily="ComicSansMS"/>
+            </HorizontalStackLayout>
+
+            <Button Text="Создать отчёт в Excel" Clicked="OnCreateExcel"
+                    HeightRequest="48" FontSize="16" CornerRadius="0"
+                    FontFamily="ComicSansMS" BackgroundColor="#0D47A1"
+                    TextColor="White"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

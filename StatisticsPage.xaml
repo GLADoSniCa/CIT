@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.StatisticsPage"
+             Title="Статистика"
+             Shell.BackgroundColor="#0D47A1"
+             Shell.TitleColor="White">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Заголовок (только Windows) -->
+        <Grid Grid.Row="0" BackgroundColor="#0D47A1" Padding="15"
+              IsVisible="{OnPlatform WinUI=True, Default=False}">
+            <Label Text="Статистика" TextColor="White" FontSize="34"
+                   FontAttributes="Bold" FontFamily="ComicSansMS" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="15">
+                <!-- Общая статистика -->
+                <Label Text="Общая статистика" FontSize="22" FontAttributes="Bold"
+                       FontFamily="ComicSansMS"/>
+                <Label x:Name="ActiveCountLabel" FontSize="16" FontFamily="ComicSansMS"/>
+                <Label x:Name="ArchivedCountLabel" FontSize="16" FontFamily="ComicSansMS"/>
+                <Label x:Name="TotalCountLabel" FontSize="16" FontFamily="ComicSansMS"/>
+
+                <Label x:Name="OverallProblematicLabel" FontSize="16" FontFamily="ComicSansMS"/>
+                <Label x:Name="OverallFrequentRequesterLabel" FontSize="16" FontFamily="ComicSansMS"/>
+
+                <BoxView HeightRequest="2" Color="#2196F3" Margin="0,10"/>
+
+                <Label Text="Статистика по корпусам" FontSize="22" FontAttributes="Bold"
+                       FontFamily="ComicSansMS"/>
+                <CollectionView x:Name="BuildStatsCollection">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="10" Margin="5" CornerRadius="0">
+                                <StackLayout Spacing="6">
+                                    <Label Text="{Binding BuildName}" FontSize="18"
+                                           FontAttributes="Bold" TextColor="#186bec"
+                                           FontFamily="ComicSansMS"/>
+                                    <Label Text="{Binding TotalRequests, StringFormat='Заявок всего: {0}'}"
+                                           FontSize="14" FontFamily="ComicSansMS"/>
+                                    <Label Text="{Binding ProblematicClassroom, StringFormat='Проблемный кабинет: {0}'}"
+                                           FontSize="14" FontFamily="ComicSansMS"/>
+                                    <Label Text="{Binding FrequentRequester, StringFormat='Частый заявитель: {0}'}"
+                                           FontSize="14" FontFamily="ComicSansMS"/>
+                                </StackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Кнопка перехода к отчёту за период -->
+                <Button Text="Сформировать отчёт за период" Clicked="OnCreateReport"
+                        HeightRequest="48" FontSize="16" BackgroundColor="#0D47A1"
+                        TextColor="White" CornerRadius="0" FontFamily="ComicSansMS"
+                        Margin="0,20,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

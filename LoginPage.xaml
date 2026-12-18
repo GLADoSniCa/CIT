@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoIT.LoginPage"
+             Title="Авторизация техника"
+             NavigationPage.HasNavigationBar="{OnPlatform WinUI=False, Default=True}">
+    <Grid RowDefinitions="Auto,*">
+        <Frame Grid.Row="0" BackgroundColor="#0D47A1" Padding="15" IsVisible="{OnPlatform WinUI=True, Default=False}" CornerRadius="0">
+            <Label Text="Вход для техников" FontSize="34" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontFamily="ComicSansMS"/>
+        </Frame>
+        <VerticalStackLayout Grid.Row="1" Padding="30" Spacing="15" VerticalOptions="Center">
+            <Image Source="technics_icon.jpg" HeightRequest="300" WidthRequest="300"/>
+            <Label Text="Авторизация" FontSize="22" FontAttributes="Bold" FontFamily="ComicSansMS" HorizontalOptions="Center"/>
+            <Entry x:Name="LoginEntry" Placeholder="Логин" Completed="OnLoginCompleted" ReturnType="Next" />
+            <Entry x:Name="PasswordEntry" Placeholder="Пароль" IsPassword="True" Completed="OnPasswordCompleted" ReturnType="Done" />
+            <Button Text="Войти" Clicked="OnLoginClicked" BackgroundColor="#0D47A1" MinimumHeightRequest="{OnPlatform WinUI=50}"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
